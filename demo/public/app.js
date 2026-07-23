@@ -196,17 +196,28 @@ function saltarinJump() {
   if (sPlayer.onGround) { sPlayer.vy = -14; sPlayer.onGround = false; }
 }
 
+function saltarinKeyDown(e) {
+  if (e.code === 'ArrowUp' || e.code === 'Space') {
+    e.preventDefault();
+    saltarinJump();
+  }
+}
+
 function startSaltarin() {
   if (saltarinRunning) return;
   saltarinRunning = true;
   const canvas = el('game-saltarin');
   saltarinCtx = canvas.getContext('2d');
   resetSaltarin();
+  window.addEventListener('keydown', saltarinKeyDown);
+  canvas.addEventListener('pointerdown', saltarinJump);
   saltarinLoop();
 }
 function stopSaltarin() {
   saltarinRunning = false;
   cancelAnimationFrame(saltarinRAF);
+  window.removeEventListener('keydown', saltarinKeyDown);
+  el('game-saltarin').removeEventListener('pointerdown', saltarinJump);
 }
 
 function saltarinLoop() {

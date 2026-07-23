@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/auth/(.*)", "destination": "https://TU-DEMO-BACKEND.up.railway.app/auth/$1" }
+  ]
+}

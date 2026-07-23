@@ -126,6 +126,14 @@ demo/
 
 ## Despliegue a producción
 
+**Ya está desplegado y verificado de punta a punta (registro → login → cliente → proyecto → horas → factura → emitir), sin errores.**
+
+- Panel (Vercel): https://freelance-os-eight.vercel.app
+- API (Railway): https://freelanceos-production-df25.up.railway.app
+- Base de datos / Auth: Supabase, proyecto `freelanceos`
+
+Lo que sigue documentado abajo es la receta completa por si necesitas replicarlo (otro entorno, otra cuenta, etc.).
+
 ### Base de datos y Auth — Supabase (ya conectado y probado)
 
 Ya está resuelto: el esquema se crea solo contra tu Supabase al arrancar el backend, y el login usa Supabase Auth. Dos notas importantes de esta configuración:
@@ -139,6 +147,8 @@ Ya está resuelto: el esquema se crea solo contra tu Supabase al arrancar el bac
 2. Si despliegas desde el monorepo completo, en **Settings → Root Directory** de ese servicio, pon `server`.
 3. En **Variables**, agrega las de `server/.env.example`: `DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `ALLOW_DEV_ACCOUNT=false`, y `ALLOWED_ORIGIN` (con la URL de Vercel, una vez la tengas).
 4. Railway detecta el `npm start` solo (usa Nixpacks). Te da una URL pública tipo `https://tu-servicio.up.railway.app`.
+
+> **Troubleshooting:** si el deploy queda en estado "Crashed" con un error de Postgres tipo `database "..." does not exist`, revisa que `DATABASE_URL` se haya pegado completa — es fácil que se corte el último carácter (el `s` final de `/postgres`) al copiar/pegar en el campo de Railway.
 
 ### Frontend — Vercel
 

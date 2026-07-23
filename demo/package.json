@@ -1,0 +1,17 @@
+{
+  "name": "freelanceos-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "App demo (SaaS de prueba): login propio + juego 2D que factura por horas de uso vía heartbeats a FreelanceOS.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

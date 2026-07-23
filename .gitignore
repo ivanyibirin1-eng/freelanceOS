@@ -1,0 +1,10 @@
+node_modules/
+dist/
+server/data/*.db
+server/data/*.db-shm
+server/data/*.db-wal
+demo/demo.db
+demo/demo.db-shm
+demo/demo.db-wal
+.env
+*.log

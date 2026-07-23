@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demo · Juego (facturado por hora de uso)</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <!-- Paso 1: configurar la API key de FreelanceOS (la copias desde Ajustes) -->
+    <section id="view-config" class="view hidden">
+      <div class="card">
+        <h1>Configuración</h1>
+        <p class="muted">
+          Pega la <strong>API key</strong> de tu cuenta de FreelanceOS (Ajustes → API key de rastreo).
+          Esto simula que tú, dueño del SaaS, integraste el rastreo en tu producto.
+        </p>
+        <label for="cfg-key">API key de FreelanceOS</label>
+        <input id="cfg-key" placeholder="fos_live_..." />
+        <label for="cfg-url">URL del backend de FreelanceOS</label>
+        <input id="cfg-url" value="http://localhost:4000" />
+        <button id="cfg-save" class="btn-primary">Guardar y continuar</button>
+        <p id="cfg-error" class="error"></p>
+      </div>
+    </section>
+
+    <!-- Paso 2: login / registro del usuario del SaaS -->
+    <section id="view-auth" class="view hidden">
+      <div class="card">
+        <h1>El Saltarín 🦖</h1>
+        <p class="muted">Entra con tu cuenta para jugar. Tu tiempo de juego se factura por hora.</p>
+        <label for="auth-email">Correo</label>
+        <input id="auth-email" type="email" placeholder="tucorreo@ejemplo.com" />
+        <label for="auth-pass">Contraseña</label>
+        <input id="auth-pass" type="password" placeholder="mínimo 4 caracteres" />
+        <div class="row">
+          <button id="btn-login" class="btn-primary">Entrar</button>
+          <button id="btn-register" class="btn-secondary">Crear cuenta</button>
+        </div>
+        <p id="auth-error" class="error"></p>
+        <button id="btn-reconfig" class="linkbtn">Cambiar API key</button>
+      </div>
+    </section>
+
+    <!-- Paso 3: el juego + contador de uso -->
+    <section id="view-game" class="view hidden">
+      <header class="topbar">
+        <div>
+          <div class="brand">El Saltarín 🦖</div>
+          <div class="muted" id="game-user"></div>
+        </div>
+        <div class="usage">
+          <div class="usage-label">Tiempo de uso facturable</div>
+          <div class="usage-time" id="usage-time">0s</div>
+          <div class="usage-state" id="usage-state">—</div>
+        </div>
+        <button id="btn-logout" class="btn-secondary">Salir</button>
+      </header>
+
+      <canvas id="game" width="720" height="260"></canvas>
+      <p class="muted center">Presiona <kbd>↑</kbd> o <kbd>espacio</kbd> para saltar. Esquiva los obstáculos.</p>
+      <p class="muted center small" id="hb-status"></p>
+    </section>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "freelanceos-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "node --watch src/app.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "pg": "^8.22.0"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

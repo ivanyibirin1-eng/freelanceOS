@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Demo · Juego (facturado por hora de uso)</title>
+    <title>Demo · Juegos (facturado por hora de uso)</title>
     <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
@@ -27,8 +27,8 @@
     <!-- Paso 2: login / registro del usuario del SaaS -->
     <section id="view-auth" class="view hidden">
       <div class="card">
-        <h1>El Saltarín 🦖</h1>
-        <p class="muted">Entra con tu cuenta para jugar. Tu tiempo de juego se factura por hora.</p>
+        <h1>Sala de juegos 🎮</h1>
+        <p class="muted">Entra con tu cuenta para jugar. Tu tiempo de uso se factura por hora.</p>
         <label for="auth-email">Correo</label>
         <input id="auth-email" type="email" placeholder="tucorreo@ejemplo.com" />
         <label for="auth-pass">Contraseña</label>
@@ -42,11 +42,12 @@
       </div>
     </section>
 
-    <!-- Paso 3: el juego + contador de uso -->
-    <section id="view-game" class="view hidden">
+    <!-- A partir de aquí el usuario ya inició sesión: top bar compartido con el
+         contador de uso, visible sin importar qué juego esté jugando. -->
+    <div id="app-shell" class="view hidden">
       <header class="topbar">
         <div>
-          <div class="brand">El Saltarín 🦖</div>
+          <div class="brand" id="game-title">Sala de juegos 🎮</div>
           <div class="muted" id="game-user"></div>
         </div>
         <div class="usage">
@@ -57,10 +58,40 @@
         <button id="btn-logout" class="btn-secondary">Salir</button>
       </header>
 
-      <canvas id="game" width="720" height="260"></canvas>
-      <p class="muted center">Presiona <kbd>↑</kbd> o <kbd>espacio</kbd> para saltar. Esquiva los obstáculos.</p>
+      <!-- Paso 3a: selección de juego -->
+      <section id="view-select" class="hidden">
+        <div class="game-grid">
+          <button class="game-card" id="pick-saltarin">
+            <div class="game-card-emoji">🦖</div>
+            <div class="game-card-title">El Saltarín</div>
+            <div class="game-card-desc">Esquiva obstáculos saltando en el momento justo.</div>
+          </button>
+          <button class="game-card" id="pick-mario">
+            <div class="game-card-emoji">🍄</div>
+            <div class="game-card-title">Saltos y Monedas</div>
+            <div class="game-card-desc">Estilo plataformas: corre, salta entre plataformas, aplasta al enemigo y junta monedas.</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Paso 3b: El Saltarín -->
+      <section id="view-saltarin" class="hidden">
+        <canvas id="game-saltarin" width="720" height="260"></canvas>
+        <p class="muted center">Presiona <kbd>↑</kbd> o <kbd>espacio</kbd> para saltar. Esquiva los obstáculos.</p>
+        <button id="back-from-saltarin" class="btn-secondary center-btn">← Elegir otro juego</button>
+      </section>
+
+      <!-- Paso 3c: Saltos y Monedas (estilo Mario) -->
+      <section id="view-mario" class="hidden">
+        <canvas id="game-mario" width="720" height="260"></canvas>
+        <p class="muted center">
+          <kbd>←</kbd> <kbd>→</kbd> para moverte, <kbd>↑</kbd> o <kbd>espacio</kbd> para saltar. Salta sobre el enemigo para vencerlo.
+        </p>
+        <button id="back-from-mario" class="btn-secondary center-btn">← Elegir otro juego</button>
+      </section>
+
       <p class="muted center small" id="hb-status"></p>
-    </section>
+    </div>
 
     <script src="/app.js"></script>
   </body>

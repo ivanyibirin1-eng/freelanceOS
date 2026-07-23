@@ -1,5 +1,5 @@
 {
   "rewrites": [
-    { "source": "/auth/(.*)", "destination": "https://TU-DEMO-BACKEND.up.railway.app/auth/$1" }
+    { "source": "/auth/(.*)", "destination": "https://gracious-energy-production.up.railway.app/auth/$1" }
   ]
 }
